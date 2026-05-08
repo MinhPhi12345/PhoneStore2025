@@ -1,0 +1,74 @@
+﻿@model PhoneStore2025.Models.Order
+@{
+    ViewBag.Title = "Chi tiết đơn hàng #" + Model.Id.ToString("0000");
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <h2 class="text-danger">ĐƠN HÀNG #@Model.Id.ToString("0000")</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    Thông tin khách hàng
+                </div>
+                <div class="card-body">
+                    <p><strong>Khách hàng:</strong> @Model.User.FullName (@Model.User.Email)</p>
+                    <p><strong>SĐT:</strong> @Model.ShipAddress.Phone</p>
+                    <p><strong>Địa chỉ:</strong> @Model.ShipAddress.AddressLine, @Model.ShipAddress.Ward, @Model.ShipAddress.District, @Model.ShipAddress.City</p>
+                    <p><strong>Ngày đặt:</strong> @Model.Created_At.Value.ToString("dd/MM/yyyy HH:mm")</p>
+                    <p><strong>Thanh toán:</strong> @Model.PaymentMethod.Name</p>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header bg-dark text-white">Sản phẩm</div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr><th>Sản phẩm</th><th>SL</th><th>Giá</th><th>Thành tiền</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.OrderDetails)
+                            {
+                                <tr>
+                                    <td>@item.Product.Name</td>
+                                    <td>@item.Quantity</td>
+                                    <td>@String.Format("{0:N0}", item.Price) ₫</td>
+                                    <td>@String.Format("{0:N0}", item.Price * item.Quantity) ₫</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-danger">
+                                <td colspan="3" class="text-end fw-bold">TỔNG TIỀN:</td>
+                                <td class="fw-bold">@String.Format("{0:N0}", Model.Total_Amount) ₫</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <strong>CẬP NHẬT TRẠNG THÁI</strong>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="@Url.Action("UpdateStatus")">
+                        @Html.Hidden("id", Model.Id)
+                        <select name="status" class="form-select mb-3">
+                            <option value="Pending" @(Model.Status == "Pending" ? "selected" : "")>Pending</option>
+                            <option value="Confirmed" @(Model.Status == "Confirmed" ? "selected" : "")>Confirmed</option>
+                            <option value="Shipping" @(Model.Status == "Shipping" ? "selected" : "")>Shipping</option>
+                            <option value="Completed" @(Model.Status == "Completed" ? "selected" : "")>Completed</option>
+                            <option value="Cancelled" @(Model.Status == "Cancelled" ? "selected" : "")>Cancelled</option>
+                        </select>
+                        <button type="submit" class="btn btn-danger w-100">CẬP NHẬT</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

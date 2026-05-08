@@ -1,0 +1,192 @@
+﻿@model IEnumerable<PhoneStore2025.Models.Product>
+
+@{
+    ViewBag.Title = ViewBag.CategoryName + " chính hãng, giá rẻ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var brands = ViewBag.Brands as List<PhoneStore2025.Models.Brand>;
+    var selectedBrandId = ViewBag.SelectedBrandId as int?;
+    var categoryId = ViewBag.CategoryId as int?;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body class="bg-gray-50">
+
+    <div class="container mx-auto px-4 py-6">
+
+        <!-- Breadcrumb -->
+        <nav class="text-sm mb-4">
+            <a href="@Url.Action("About", "Home")" class="text-gray-600 hover:text-red-600">Trang chủ</a> ›
+            <span class="text-gray-900 font-bold">@ViewBag.CategoryName</span>
+        </nav>
+
+        <!-- Chọn theo thương hiệu - DÙNG LINK THAY VÌ HTMX -->
+        <section class="mb-10 bg-white p-6 rounded-xl shadow">
+            <h2 class="text-2xl font-bold mb-6">Chọn theo thương hiệu</h2>
+            <div class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-10 gap-4">
+                @foreach (var brand in ViewBag.Brands as List<PhoneStore2025.Models.Brand>)
+                {
+                    var isActive = ViewBag.SelectedBrandId == brand.Id;
+                    var categoryName = ViewBag.CategoryName as string;
+
+                    // Xác định action dựa vào category
+                    string actionName = "Phone";
+                    if (categoryName == "Laptop")
+                    {
+                        actionName = "Laptop";
+                    }
+                    else if (categoryName == "Phụ Kiện")
+                    {
+                        actionName = "PhuKien";
+                    }
+                    else if (categoryName == "Tất cả sản phẩm")
+                    {
+                        actionName = "AllProduct";
+                    }
+
+                    <a href="@Url.Action(actionName, "Product", new { brandId = brand.Id })"
+                       class="flex flex-col items-center p-4 bg-gray-50 rounded-xl hover:shadow-lg transition @(isActive ? "ring-4 ring-red-600 shadow-xl" : "")">
+                        <img src="/Contents/images/Brands/@(brand.Id).png"
+                             alt="@brand.NameBra"
+                             class="h-16 object-contain mb-2"
+                             onerror="this.src='https://via.placeholder.com/100x60?text=@brand.NameBra'">
+                        <span class="text-sm font-medium text-center">@brand.NameBra</span>
+                    </a>
+                }
+
+                <div class="col-span-full text-center mt-6">
+                    @{
+                        string categoryName2 = ViewBag.CategoryName as string;
+                        string actionName2 = "Phone";
+                        if (categoryName2 == "Laptop")
+                        {
+                            actionName2 = "Laptop";
+                        }
+                        else if (categoryName2 == "Phụ Kiện")
+                        {
+                            actionName2 = "PhuKien";
+                        }
+                        else if (categoryName2 == "Tất cả sản phẩm")
+                        {
+                            actionName2 = "AllProduct";
+                        }
+                    }
+
+                    <a href="@Url.Action(actionName2, "Product")"
+                       class="text-red-600 font-bold text-lg underline hover:no-underline">
+                        Xem tất cả @ViewBag.CategoryName.ToString().ToLower()
+                    </a>
+                </div>
+            </div>
+
+            @if (ViewBag.SelectedBrandId != null)
+            {
+                var b = (ViewBag.Brands as List<PhoneStore2025.Models.Brand>).FirstOrDefault(x => x.Id == ViewBag.SelectedBrandId);
+                if (b != null)
+                {
+                    <div class="mt-6 text-2xl font-bold text-red-600 text-center">
+                        Đang xem: @b.NameBra @ViewBag.CategoryName
+                    </div>
+                }
+            }
+        </section>
+
+
+        <!-- Danh sách sản phẩm -->
+        <section id="product-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            @{
+                int index = 0;
+                var initialPageSize = ViewBag.InitialPageSize ?? 10;
+            }
+            @foreach (var product in Model)
+            {
+                index++;
+                var hiddenClass = index > initialPageSize ? "product-hidden" : "";
+
+                <div class="product-item @hiddenClass" data-index="@index">
+                    @Html.Partial("_ProductList", new List<PhoneStore2025.Models.Product> { product })
+                </div>
+            }
+        </section>
+
+        <!-- Nút Load More -->
+        @if (Model != null && Model.Any() && Model.Count() > 10)
+        {
+            <div class="text-center mt-10 mb-8">
+                <button id="loadMoreBtn"
+                        class="bg-white text-red-600 font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:bg-red-50 transition">
+                    Hiện thêm sản phẩm
+                    <span id="remainingCount">(@(Model.Count() - 10))</span>
+                </button>
+            </div>
+        }
+    </div>
+
+    <style>
+        .product-hidden {
+            display: none;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const remainingCountSpan = document.getElementById('remainingCount');
+
+            if (!loadMoreBtn) return;
+
+            const allProducts = document.querySelectorAll('.product-item');
+
+            // ĐẾM CHÍNH XÁC số sản phẩm đang hiển thị
+            const visibleProducts = document.querySelectorAll('.product-item:not(.product-hidden)');
+            let currentlyShowing = visibleProducts.length;
+
+            const pageSize = 10; //Mỗi lần load thêm
+            const totalProducts = allProducts.length;
+
+            loadMoreBtn.addEventListener('click', function () {
+                const hiddenProducts = document.querySelectorAll('.product-item.product-hidden');
+
+                for (let i = 0; i < Math.min(pageSize, hiddenProducts.length); i++) {
+                    setTimeout(function () {
+                        hiddenProducts[i].classList.remove('product-hidden');
+                        hiddenProducts[i].style.opacity = '0';
+                        hiddenProducts[i].style.transform = 'translateY(20px)';
+
+                        setTimeout(function () {
+                            hiddenProducts[i].style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                            hiddenProducts[i].style.opacity = '1';
+                            hiddenProducts[i].style.transform = 'translateY(0)';
+                        }, 10);
+
+                        currentlyShowing++;
+                    }, i * 50);
+                }
+
+                setTimeout(function () {
+                    const remaining = totalProducts - currentlyShowing;
+
+                    if (remaining > 0) {
+                        remainingCountSpan.textContent = `(${remaining})`;
+                    } else {
+                        loadMoreBtn.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        loadMoreBtn.style.opacity = '0';
+                        loadMoreBtn.style.transform = 'scale(0.9)';
+
+                        setTimeout(function () {
+                            loadMoreBtn.style.display = 'none';
+                        }, 500);
+                    }
+                }, pageSize * 50);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+﻿@model IEnumerable<PhoneStore2025.Models.Product>
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Contents/Css/MenuLeft.css" rel="stylesheet" />
+<link href="~/Contents/Css/CateMenu.css" rel="stylesheet" />
+<script src="~/Scripts/hide.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+<div class="container mt-3">
+    <div class="row">
+        <!-- ======= DANH MỤC LUÔN MỞ ======= -->
+        <div class="col-md-3">
+            <div class="category-menu shadow-sm p-3 bg-white rounded">
+                <ul class="list-unstyled mb-0">
+                    <li>
+                        <a href="@Url.Action("Phone", "Product")">
+                            <i class="fa fa-mobile-alt me-2"></i> Điện thoại
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Laptop", "Product")">
+                            <i class="fa fa-laptop me-2"></i> Laptop
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("PhuKien", "Product")">
+                            <i class="fa fa-headphones me-2"></i> Phụ kiện
+                        </a>
+                    </li>
+                    <li><a href="@Url.Action("About", "Home")"><i class="fa fa-home me-2"></i> Trang chủ</a></li>
+                    <li><a href="@Url.Action("Contact", "Home")"><i class="fa fa-envelope me-2"></i> Liên hệ</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ======= BANNER ======= -->
+        <div class="col-md-9">
+            @if (ViewBag.Banners != null && ((List<PhoneStore2025.Models.Banner>)ViewBag.Banners).Any())
+            {
+                var banners = (List<PhoneStore2025.Models.Banner>)ViewBag.Banners;
+                <div id="mainBanner" class="carousel slide mb-4" data-bs-ride="carousel" data-bs-interval="4000">
+                    <div class="carousel-inner rounded-3 shadow-sm">
+                        @for (int i = 0; i < banners.Count; i++)
+                        {
+                            var banner = banners[i];
+                            string bannerLink;
+
+                            if (banner.Product_Id.HasValue && banner.Product_Id > 0)
+                            {
+                                // Ưu tiên liên kết sản phẩm nếu có
+                                bannerLink = Url.Action("Details", "Product", new { id = banner.Product_Id });
+                            }
+                            else if (!string.IsNullOrEmpty(banner.Url))
+                            {
+                                // Nếu có url, dùng url thủ công
+                                bannerLink = banner.Url;
+                            }
+                            else
+                            {
+                                // Không có gì thì mặc định #
+                                bannerLink = "#";
+                            }
+
+                            <div class="carousel-item @(i == 0 ? "active" : "")">
+                                <a href="@bannerLink" target="@(bannerLink.StartsWith("/") ? "_self" : "_blank")">
+                                    <img src="@Url.Content(banner.Image_Desktop)" alt="@banner.Title" class="d-block w-100" style="object-fit:cover; height:550px;" />
+                                </a>
+                            </div>
+                        }
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#mainBanner" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Trước</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#mainBanner" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Tiếp</span>
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- ======= SẢN PHẨM NỔI BẬT ======= -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <!-- TIÊU ĐỀ -->
+            <div class="text-center mb-4">
+                <h1 class="fw-bold text-danger position-relative d-inline-block pb-3" style="font-size: 2.5rem;">
+                    Sản phẩm nổi bật
+                    <span class="position-absolute bottom-0 start-50 translate-middle-x" style="width: 80px; height: 4px; background: linear-gradient(90deg, var(--primary), var(--primary-dark));"></span>
+                </h1>
+                <p class="text-muted mt-2">Khám phá những sản phẩm hot nhất hiện nay</p>
+            </div>
+
+            <!-- CONTAINER SẢN PHẨM VỚI GRID CÂN ĐỐI -->
+            <div id="productContainer" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3 g-md-4">
+                @if (Model != null && Model.Any())
+                {
+                    int index = 0;
+                    foreach (var p in Model)
+                    {
+                        index++;
+                        var hiddenClass = index > 10 ? "product-hidden" : ""; // Hiện 10 sản phẩm đầu
+
+                        <div class="col product-item @hiddenClass" data-index="@index">
+                            <a href="@Url.Action("Details", "Product", new { id = p.Id })"
+                               class="card h-100 border-0 shadow-sm hover-lift text-decoration-none">
+
+                                <div class="position-relative overflow-hidden">
+                                    @* Hiển thị % giảm giá nếu có *@
+                                    @if (p.Discount_Price.HasValue && p.Discount_Price < p.Price)
+                                    {
+                                        var percent = (int)Math.Round((p.Price - p.Discount_Price.Value) / p.Price * 100);
+                                        <span class="position-absolute top-0 start-0 badge bg-danger m-2 z-1 text-white">
+                                            -@percent%
+                                        </span>
+                                    }
+
+                                    <img src="@p.Thumbnail"
+                                         alt="@p.Name"
+                                         class="card-img-top p-3 product-img"
+                                         style="height: 200px; object-fit: contain; transition: transform 0.3s ease;" />
+                                </div>
+
+                                <div class="card-body d-flex flex-column">
+                                    @* Tên hãng *@
+                                    @if (p.Brand != null)
+                                    {
+                                        <small class="text-muted mb-1">@p.Brand.NameBra</small>
+                                    }
+
+                                    <h6 class="card-title fw-bold text-dark mb-2"
+                                        style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 48px;">
+                                        @p.Name
+                                    </h6>
+
+                                    <div class="mt-auto">
+                                        @* Giá hiển thị *@
+                                        @if (p.Discount_Price.HasValue && p.Discount_Price < p.Price)
+                                        {
+                                            <p class="text-danger fw-bold fs-5 mb-1">
+                                                @p.Discount_Price.Value.ToString("N0") ₫
+                                            </p>
+                                            <del class="text-muted small">@p.Price.ToString("N0") ₫</del>
+                                        }
+                                        else
+                                        {
+                                            <p class="text-danger fw-bold fs-5 mb-1">
+                                                @p.Price.ToString("N0") ₫
+                                            </p>
+                                        }
+                                    </div>
+
+                                    <div class="mt-2 d-flex flex-wrap gap-1">
+                                        <span class="badge bg-danger-subtle text-danger small">Trả góp 0%</span>
+
+                                        @if (p.Quantity.HasValue && p.Quantity.Value > 0)
+                                        {
+                                            <span class="badge bg-success-subtle text-success small">Còn hàng</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary-subtle text-secondary small">Hết hàng</span>
+                                        }
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-inbox fa-5x text-muted mb-3"></i>
+                        <p class="text-muted fs-4">Hiện chưa có sản phẩm nào để hiển thị.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- NÚT LOAD MORE / XEM THÊM -->
+            @if (Model != null && Model.Count() > 10)
+            {
+                <div class="text-center mt-5 mb-4">
+                    <button id="loadMoreBtn"
+                            class="btn btn-danger btn-lg px-5 py-3 rounded-pill fw-bold shadow-sm position-relative overflow-hidden">
+                        <span class="position-relative z-1 text-white">
+                            HIỆN THÊM SẢN PHẨM
+                            <span class="text-white" id="remainingCount">(@(Model.Count() - 10))</span>
+                            <i class="fas fa-chevron-down text-white ms-2"></i>
+                        </span>
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- CSS -->
+<style>
+    :root {
+        --primary: #dc3545;
+        --primary-dark: #b02a37;
+    }
+
+    .product-hidden {
+        display: none;
+    }
+
+    .hover-lift {
+        transition: all 0.3s ease;
+    }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+        }
+
+            .hover-lift:hover .product-img {
+                transform: scale(1.05);
+            }
+
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .card-img-top {
+        background-color: #f8f9fa;
+    }
+
+    /* Responsive gap */
+    .g-3 {
+        --bs-gutter-x: 1rem;
+        --bs-gutter-y: 1rem;
+    }
+
+    .g-md-4 {
+        --bs-gutter-x: 1.5rem;
+        --bs-gutter-y: 1.5rem;
+    }
+
+    /* Badge colors Bootstrap 5.3+ */
+    .bg-danger-subtle {
+        background-color: rgba(220, 53, 69, 0.1) !important;
+    }
+
+    .bg-success-subtle {
+        background-color: rgba(25, 135, 84, 0.1) !important;
+    }
+
+    .bg-secondary-subtle {
+        background-color: rgba(108, 117, 125, 0.1) !important;
+    }
+</style>
+
+<!-- JAVASCRIPT -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const remainingCountSpan = document.getElementById('remainingCount');
+
+        if (!loadMoreBtn) return;
+
+        const allProducts = document.querySelectorAll('.product-item');
+        let currentlyShowing = 10; // Só lượng SP hiển thị mặc định ban đầu
+        const pageSize = 10;
+        const totalProducts = allProducts.length;
+
+        loadMoreBtn.addEventListener('click', function () {
+            const hiddenProducts = document.querySelectorAll('.product-item.product-hidden');
+            const willShow = Math.min(pageSize, hiddenProducts.length);
+
+            for (let i = 0; i < willShow; i++) {
+                setTimeout(function () {
+                    hiddenProducts[i].classList.remove('product-hidden');
+                    hiddenProducts[i].style.opacity = '0';
+                    hiddenProducts[i].style.transform = 'translateY(30px)';
+                    setTimeout(function () {
+                        hiddenProducts[i].style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                        hiddenProducts[i].style.opacity = '1';
+                        hiddenProducts[i].style.transform = 'translateY(0)';
+                    }, 10);
+                }, i * 80);
+            }
+
+            // Cập nhật số thực tế đã hiển thị
+            currentlyShowing += willShow;
+
+            // Cập nhật số lượng còn lại và xử lý ẩn nút
+            setTimeout(function () {
+                const remaining = totalProducts - currentlyShowing;
+                if (remaining > 0) {
+                    remainingCountSpan.textContent = `(${remaining})`;
+                } else {
+                    loadMoreBtn.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    loadMoreBtn.style.opacity = '0';
+                    loadMoreBtn.style.transform = 'scale(0.8)';
+                    setTimeout(function () {
+                        loadMoreBtn.style.display = 'none';
+                    }, 500);
+                }
+            }, willShow * 80);
+        });
+    });
+</script>

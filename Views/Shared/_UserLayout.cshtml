@@ -1,0 +1,419 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - PhoneStore 2025</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            color: #212529;
+        }
+
+        /* ==================== HEADER ==================== */
+        .user-header {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+            .logo:hover {
+                color: #fed7d7;
+                transform: scale(1.05);
+            }
+
+        .header-user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-btn {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .header-btn:hover {
+                background: rgba(255,255,255,0.3);
+                color: white;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            }
+
+        /* ==================== LAYOUT ==================== */
+        .user-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 72px);
+        }
+
+        /* ==================== SIDEBAR ==================== */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 24px 0;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 72px;
+            height: calc(100vh - 72px);
+            overflow-y: auto;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #6b7280;
+            padding: 0 24px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-item {
+            margin: 0;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            color: #4b5563;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+            .sidebar-link:hover {
+                background: #f9fafb;
+                color: #dc2626;
+                border-left-color: #fca5a5;
+            }
+
+            .sidebar-link.active {
+                background: #fef2f2;
+                color: #dc2626;
+                border-left-color: #dc2626;
+                font-weight: 600;
+            }
+
+            .sidebar-link i {
+                width: 20px;
+                font-size: 18px;
+                text-align: center;
+            }
+
+        .badge {
+            margin-left: auto;
+            background: #dc2626;
+            color: white;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+        }
+
+        /* ==================== SCROLLBAR ==================== */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 3px;
+        }
+
+            .sidebar::-webkit-scrollbar-thumb:hover {
+                background: #a0aec0;
+            }
+
+        .main-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .main-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .main-content::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+
+            .main-content::-webkit-scrollbar-thumb:hover {
+                background: #a0aec0;
+            }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="user-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="@Url.Action("About", "Home")" class="logo">
+                    <i class="fas fa-mobile-alt"></i>
+                    PHONESTORE
+                </a>
+            </div>
+
+            <div class="header-user-info">
+
+                @if (Session["RoleUser"] as string != "Admin")
+                {
+
+                    if (Session["UserID"] != null)
+                    {
+                        <div class="user-avatar">
+                            @(Session["FullName"]?.ToString().Substring(0, 1).ToUpper() ?? "U")
+                        </div>
+                        <div class="user-name">
+                            @(Session["FullName"]?.ToString() ?? "User")
+                        </div>
+                    }
+                }
+                else
+                {
+                    if (Session["UserID"] != null)
+                    {
+                    <div class="user-avatar">
+                        @(Session["FullName"]?.ToString().Substring(0, 1).ToUpper() ?? "A")
+                    </div>
+                    <div class="user-name">
+                        @(Session["FullName"]?.ToString() ?? "Admin")
+                    </div>
+                    }
+                }
+
+                <div class="header-actions">
+                    <a href="@Url.Action("About", "Home")" class="header-btn">
+                        <i class="fas fa-home"></i>
+                        Trang chủ
+                    </a>
+                    <a href="@Url.Action("Logout", "Account")" class="header-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Đăng xuất
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Container -->
+    <div class="user-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Tài khoản của tôi -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">Tài khoản của tôi</div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item">
+                        <a href="@Url.Action("Details", "User")" class="sidebar-link active">
+                            <i class="fas fa-user-circle"></i>
+                            Thông tin cá nhân
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="@Url.Action("EditProfile", "User")" class="sidebar-link">
+                            <i class="fas fa-edit"></i>
+                            Chỉnh sửa hồ sơ
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="@Url.Action("ChangePassword", "User")" class="sidebar-link">
+                            <i class="fas fa-lock"></i>
+                            Đổi mật khẩu
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Đơn hàng -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">Đơn hàng</div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item">
+                        <a href="@Url.Action("Orders", "User")" class="sidebar-link">
+                            <i class="fas fa-shopping-bag"></i>
+                            Đơn hàng của tôi
+                            @if (Session["PendingOrders"] != null && (int)Session["PendingOrders"] > 0)
+                            {
+                                <span class="badge">@Session["PendingOrders"]</span>
+                            }
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="@Url.Action("Reviews", "User")" class="sidebar-link">
+                            <i class="fas fa-star"></i>
+                            Đánh giá của tôi
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Địa chỉ -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">Thông tin khác</div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item">
+                        <a href="@Url.Action("Addresses", "User")" class="sidebar-link">
+                            <i class="fas fa-map-marked-alt"></i>
+                            Địa chỉ giao hàng
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="@Url.Action("Index", "Cart")" class="sidebar-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            Giỏ hàng
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Hỗ trợ -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">Hỗ trợ</div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item">
+                        <a href="@Url.Action("Contact", "Home")" class="sidebar-link">
+                            <i class="fas fa-headset"></i>
+                            Liên hệ hỗ trợ
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Active menu item based on current URL -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentPath = window.location.pathname;
+            const menuLinks = document.querySelectorAll('.sidebar-link');
+
+            menuLinks.forEach(link => {
+                link.classList.remove('active');
+                const linkPath = link.getAttribute('href');
+
+                if (linkPath === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

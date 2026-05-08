@@ -1,0 +1,13 @@
+﻿@model PhoneStore2025.Models.Order
+@{
+    ViewBag.Title = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5 text-center">
+    <i class="fas fa-check-circle text-success" style="font-size: 120px;"></i>
+    <h1 class="text-success mt-4">ĐẶT HÀNG THÀNH CÔNG!</h1>
+    <h3>Mã đơn hàng: <strong class="text-danger">#@Model.Id</strong></h3>
+    <p class="lead">Cảm ơn bạn đã mua sắm tại <strong>PhoneStore2025</strong>!</p>
+    <a href="@Url.Action("About", "Home")" class="btn btn-danger btn-lg mt-3">Về trang chủ</a>
+</div>

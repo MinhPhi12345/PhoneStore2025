@@ -1,0 +1,55 @@
+﻿@model IEnumerable<PhoneStore2025.Models.User>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <h3 class="fw-bold mb-3 text-danger">
+        <i class="fa fa-users"></i> Quản lý người dùng
+    </h3>
+
+    <div class="mb-3">
+        <a href="@Url.Action("Create")" class="btn btn-success">
+            <i class="fa fa-plus-circle me-1"></i>Thêm người dùng
+        </a>
+    </div>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Tài khoản</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th width="160">Hành động</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Id</td>
+                    <td>@u.FullName</td>
+                    <td>@u.Email</td>
+                    <td>@u.RoleUser</td>
+                    <!-- Các nút thao tác -->
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-2">
+
+                            <!-- DELETE -->
+                            <a href="@Url.Action("Delete", "User", new { id = u.Id })"
+                               class="btn btn-danger btn-sm"
+                               title="Xóa" onclick="return confirm('Xác nhận xóa người dùng?')">
+                                <i class="fa fa-trash-alt"></i>
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

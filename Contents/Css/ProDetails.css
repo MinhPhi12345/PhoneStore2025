@@ -1,0 +1,257 @@
+﻿body {
+}
+
+.product-commit-list li {
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.product-title {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: #888;
+    margin-left: 10px;
+}
+
+.option-btn {
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+}
+
+    .option-btn:hover {
+        border-color: #d70018;
+    }
+
+.gallery-thumb {
+    width: 70px;
+    height: 70px;
+    border-radius: 5px;
+    cursor: pointer;
+    object-fit: contain;
+    border: 1px solid #ddd;
+    transition: 0.2s;
+}
+
+    .gallery-thumb:hover {
+        border-color: #d70018;
+    }
+
+.main-img-box {
+    width: 100%;
+    height: 420px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+    .main-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+.box-shadow {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 15px;
+    background: #fff;
+}
+
+.policy-list li {
+    margin-bottom: 6px;
+}
+
+.version-box, .color-box {
+    border: 2px solid #ddd;
+    padding: 10px 14px;
+    position: relative;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    min-width: 80px;
+    text-align: center;
+    background: #fff;
+}
+
+    .version-box.selected,
+    .color-box.selected {
+        border-color: #d70018;
+        background-color: #fff5f5;
+    }
+
+        .version-box.selected::after,
+        .color-box.selected::after {
+            content: "✔";
+            color: #d70018;
+            font-size: 15px;
+            font-weight: bold;
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #fff;
+            border: 2px solid #d70018;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+.section-description {
+    margin-top: -200px !important;
+}
+/* ===== PRODUCT BAR CHUẨN CELLPHONES ===== */
+
+.bottom-product-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-top: 1px solid #e0e0e0;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+    z-index: 9999;
+}
+
+.bp-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+    .bp-left img {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        object-fit: cover;
+    }
+
+.bp-info h4 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 20px;
+}
+
+.bp-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #d70018;
+    margin-top: 2px;
+    display: block;
+}
+
+.bp-right {
+    display: flex;
+    gap: 12px;
+}
+
+.bp-buy {
+    background: #d70018;
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bp-contact {
+    background: #f3f3f3;
+    color: #333;
+    padding: 12px 32px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+
+.hover-shadow {
+    transition: all 0.3s ease;
+}
+
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.transition {
+    transition: all 0.3s ease;
+}
+
+.star-rating, .star-rating-input label {
+    cursor: pointer;
+}
+
+.star-rating-input {
+    font-size: 2rem;
+}
+
+    .star-rating-input input {
+        display: none;
+    }
+
+        .star-rating-input label:hover,
+        .star-rating-input label:hover ~ label,
+        .star-rating-input input:checked ~ label {
+            color: #ffc107;
+        }
+
+        .star-rating-input input:checked ~ label {
+            color: #ffc107;
+        }
+
+
+    .star-rating-input .stars {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 10px;
+        font-size: 2.5rem;
+    }
+
+    .star-rating-input input {
+        display: none;
+    }
+
+    .star-rating-input label {
+        cursor: pointer;
+        color: #ddd;
+        transition: color 0.2s ease;
+    }
+
+        .star-rating-input label:before {
+            content: "★";
+        }
+
+        .star-rating-input input:checked ~ label,
+        .star-rating-input label:hover,
+        .star-rating-input label:hover ~ label {
+            color: #ffc107 !important;
+        }

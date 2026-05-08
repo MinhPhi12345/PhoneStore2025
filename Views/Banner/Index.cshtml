@@ -1,0 +1,98 @@
+﻿@model IEnumerable<PhoneStore2025.Models.Banner>
+
+@{
+    ViewBag.Title = "Quản lý Banner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <h3 class="fw-bold mb-3 text-danger">
+        <i class="fa fa-bullhorn me-2"></i> Quản lý Banner
+    </h3>
+
+    <!-- Nút thêm Banner -->
+    <div class="mb-3">
+        <a href="@Url.Action("Create", "Banner")" class="btn btn-success">
+            <i class="fa fa-plus-circle me-1"></i> Thêm Banner
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th style="width:150px;" class="text-center">Hình Banner</th>
+                <th>Tiêu đề</th>
+                <th>Url</th>
+                <th>Sản phẩm</th>
+                <th>Vị trí</th>
+                <th>Thứ tự</th>
+                <th>Trạng thái</th>
+                <th style="width:160px;" class="text-center">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <!-- Hình banner -->
+                    <td class="text-center">
+                        @if (!string.IsNullOrEmpty(item.Image_Desktop))
+                        {
+                            <img src="@Url.Content(item.Image_Desktop)"
+                                 alt="@item.Title"
+                                 style="width:90px;height:48px;object-fit:cover;border-radius:7px;" />
+                        }
+                    </td>
+                    <!-- Tiêu đề -->
+                    <td class="fw-semibold">@item.Title</td>
+                    <!-- Đường dẫn url -->
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.Url))
+                        {
+                            <a href="@item.Url" target="_blank">@item.Url</a>
+                        }
+                    </td>
+                    <!-- Sản phẩm liên kết -->
+                    @if (!string.IsNullOrEmpty(item.Url))
+                    {
+                        <td></td>
+                    }
+                    else
+                    {
+                        <td>@item.Product.Name</td>
+                    }
+
+                    <!-- Vị trí -->
+                    <td>@item.Position</td>
+                    <!-- Thứ tự -->
+                    <td>@item.Sort_Order</td>
+                    <!-- Trạng thái -->
+                    <td>
+                        <span class="badge @(item.Is_Active == true ? "bg-success" : "bg-secondary")">
+                            @(item.Is_Active == true ? "Kích hoạt" : "Ẩn")
+                        </span>
+                    </td>
+                    <!-- Hành động -->
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-2">
+                            <!-- EDIT -->
+                            <a href="@Url.Action("Edit", "Banner", new { id = item.Id })"
+                               class="btn btn-primary btn-sm"
+                               title="Chỉnh sửa">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <!-- DELETE -->
+                            <a href="@Url.Action("Delete", "Banner", new { id = item.Id })"
+                               class="btn btn-danger btn-sm"
+                               title="Xóa"
+                               onclick="return confirm('Bạn có chắc chắn muốn xóa banner này?');">
+                                <i class="fa fa-trash-alt"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

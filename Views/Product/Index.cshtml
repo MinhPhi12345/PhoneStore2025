@@ -1,0 +1,97 @@
+﻿@model IEnumerable<PhoneStore2025.Models.Product>
+
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <h3 class="fw-bold mb-3 text-danger">
+        <i class="fa fa-box me-2"></i> Quản lý sản phẩm
+    </h3>
+
+    <!-- Nút thêm sản phẩm -->
+    <div class="mb-3">
+        <a href="@Url.Action("Create", "Product")" class="btn btn-success">
+            <i class="fa fa-plus-circle me-1"></i> Thêm sản phẩm
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Ảnh</th>
+                <th>Tên sản phẩm</th>
+                <th>Giá bán</th>
+                <th>Loại</th>
+                <th style="width:160px;" class="text-center">Hành động</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <!-- Ảnh sản phẩm -->
+                    <td class="text-center">
+                        <img src="@Url.Content(item.Thumbnail)"
+                             alt="@item.Name"
+                             style="width:80px;height:80px;object-fit:cover;border-radius:6px;" />
+                    </td>
+
+                    <!-- Tên -->
+                    <td class="fw-semibold">@item.Name</td>
+
+                    <!-- Giá -->
+                    <td class="text-danger fw-semibold">
+                        @if (item.Discount_Price.HasValue && item.Discount_Price.Value < item.Price)
+                        {
+                            <span class="fs-5">@String.Format("{0:N0} ₫", item.Discount_Price.Value)</span>
+                            <span class="text-muted text-decoration-line-through ms-2" style="font-size: 0.85rem;">
+                                @String.Format("{0:N0} ₫", item.Price)
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="fs-5">@String.Format("{0:N0} ₫", item.Price)</span>
+                        }
+                    </td>
+
+                    <!-- Loại sản phẩm -->
+                    <td>@item.Category.NameCate</td>
+
+                    <!-- Các nút thao tác -->
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-2">
+
+                            <!-- EDIT -->
+                            <a href="@Url.Action("Edit", "Product", new { id = item.Id })"
+                               class="btn btn-primary btn-sm"
+                               title="Chỉnh sửa">
+                                <i class="fa fa-edit"></i>
+                            </a>
+
+                            <!-- DETAILS -->
+                            <a href="@Url.Action("Details", "Product", new { id = item.Id })"
+                               class="btn btn-info btn-sm text-white"
+                               title="Xem chi tiết">
+                                <i class="fa fa-eye"></i>
+                            </a>
+
+                            <!-- DELETE -->
+                            <a href="@Url.Action("Delete", "Product", new { id = item.Id })"
+                               class="btn btn-danger btn-sm"
+                               title="Xóa"
+                               onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm @item.Name ?');">
+                                <i class="fa fa-trash-alt"></i>
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

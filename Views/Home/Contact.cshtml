@@ -1,0 +1,83 @@
+﻿@{
+    ViewBag.Title = "Contact";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+    <link href="~/Content/style.css" rel="stylesheet" />
+
+}
+<style>
+    a, span {
+        font-family: "poppins", sans-serif;
+    }
+
+    .right_1 {
+        float: right;
+    }
+
+    .left_1 {
+        float: left;
+        padding-left: 25px;
+    }
+
+    .select_maps .fa {
+        position: relative;
+        font-size: 15px;
+        text-align: center;
+        width: 30px;
+        height: 30px;
+        margin-top: 5px;
+        margin-right: 10px;
+        padding-left: 0px;
+        line-height: 30px;
+        color: #BEBE2A;
+        background: #fff;
+        border: 1px solid #BEBE2A;
+        border-radius: 50%;
+    }
+
+    .title {
+        border-top: 1px solid #BEBE2A;
+        margin-bottom: 10px;
+        padding-top: 30px;
+    }
+</style>
+
+<div id="contact">
+    <div class="right_1">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.2926427495986!2d106.6006639!3d10.865332099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752b088de30f3b%3A0xd2140740d360f705!2sHo%20Chi%20Minh%20City%20University%20of%20Foreign%20Languages%20-%20Information%20Technology%20(HUFLIT)%20-%20Hoc%20Mon%20Campus!5e0!3m2!1sen!2s!4v1761580673027!5m2!1sen!2s" width="1100" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</div>
+<section>
+        <div class="select_maps">
+            <div class="locate">
+                <i class="fa fa-map-marker"></i>
+                <span>806 Lê Quang Đạo, Trung Mỹ Tây, Quận 12, TP.HCM</span>
+            </div>
+            <div class="phone">
+                <i class="fa fa-phone"></i>
+                <span>18002097</span>
+            </div>
+            <div class="mail">
+                <i class="fa fa-envelope"></i>
+                <span>phonestore2025@gmail.com</span>
+            </div>
+        </div>
+</section>
+<div class="left_1">
+    <h2 class="title">
+        <span>Liên hệ với chúng tôi</span>
+    </h2>
+    <div class="box">
+        <lable for=" "> </lable> <br>
+        <input type="text" placeholder="Họ Tên: " /><br>
+        <lable for=" "> </lable> <br>
+        <input type="text" placeholder="Email: " /><br>
+        <lable for=" "> </lable> <br>
+        <input style="height: 50px" type="text" placeholder="Nội dung:" /> <br />
+    </div>
+    <p>
+        <button type="button">Gửi liên hệ</button>
+    </p>
+</div>
+

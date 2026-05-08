@@ -1,0 +1,115 @@
+﻿@model PhoneStore2025.Models.Product
+
+@{
+    ViewBag.Title = "Chỉnh sửa Sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; // Áp dụng Layout mới
+}
+
+<h2 class="mb-4 text-warning">Chỉnh sửa Sản phẩm</h2>
+
+@using (Html.BeginForm("Edit", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="card shadow">
+        <div class="card-body">
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+            @Html.HiddenFor(model => model.Id)
+            @Html.HiddenFor(model => model.Thumbnail)
+            @Html.HiddenFor(model => model.Created_At)
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Tên sản phẩm</label>
+                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Danh mục</label>
+                    @Html.DropDownListFor(model => model.CateID, ViewBag.Categories as SelectList, "--- Chọn danh mục ---", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.CateID, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Thương hiệu</label>
+                    @Html.DropDownListFor(model => model.BrandID, ViewBag.Brands as SelectList, "--- Chọn thương hiệu ---", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.BrandID, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Giá bán gốc (VNĐ)</label>
+                    @Html.EditorFor(model => model.Price, new { htmlAttributes = new { @class = "form-control", @type = "number" } })
+                    @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Giá khuyến mãi (VNĐ)</label>
+                    @Html.EditorFor(model => model.Discount_Price, new { htmlAttributes = new { @class = "form-control", @type = "number" } })
+                    @Html.ValidationMessageFor(model => model.Discount_Price, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Số lượng tồn</label>
+                    @Html.EditorFor(model => model.Quantity, new { htmlAttributes = new { @class = "form-control", @type = "number" } })
+                    @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Mô tả chi tiết</label>
+                @Html.TextAreaFor(model => model.Description, new { @class = "form-control", @rows = 5 })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="row mb-4">
+
+                <div class="col-md-6 border-end">
+                    <label class="form-label fw-bold">Ảnh chính hiện tại:</label>
+
+                    @* HIỂN THỊ ẢNH THUMBNAIL CŨ *@
+                    @if (!string.IsNullOrEmpty(Model.Thumbnail))
+                    {
+                        <img src="@Model.Thumbnail" alt="Ảnh Chính" class="img-thumbnail mb-2" style="max-height: 150px;" />
+                        @* QUAN TRỌNG: Lưu lại đường dẫn cũ nếu người dùng không chọn file mới *@
+                        @Html.HiddenFor(model => model.Thumbnail)
+                    }
+
+                    <label class="form-label fw-bold mt-2">Thay thế Ảnh chính (*)</label>
+                    @* INPUT CHỌN ẢNH THUMBNAIL MỚI *@
+                    <input type="file" name="ThumbnailImage" class="form-control" accept="image/*" />
+                    <small class="text-muted">Chỉ chọn nếu muốn thay thế ảnh hiện tại.</small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Ảnh chi tiết hiện tại:</label>
+
+                    @* HIỂN THỊ CÁC ẢNH CHI TIẾT CŨ *@
+                    @if (Model.ProductImages != null && Model.ProductImages.Any())
+                    {
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            @foreach (var img in Model.ProductImages)
+                            {
+                                <img src="@img.Image_Url" alt="Chi tiết" class="img-thumbnail" style="height: 80px; width: 80px; object-fit: cover;" />
+                                @* Thường sẽ có nút xóa ở đây, nhưng chúng ta giữ đơn giản bằng cách chỉ hiển thị *@
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Chưa có ảnh chi tiết nào.</p>
+                    }
+
+                    <label class="form-label fw-bold mt-2">Thêm Ảnh chi tiết mới</label>
+                    @* INPUT CHỌN ẢNH CHI TIẾT MỚI (SẼ ĐƯỢC THÊM VÀO DB) *@
+                    <input type="file" name="DetailImages" class="form-control" accept="image/*" multiple />
+                    <small class="text-muted">Các ảnh mới sẽ được **thêm** vào bảng ProductImage.</small>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex justify-content-end gap-2">
+            <button type="submit" class="btn btn-warning">
+                <i class="fa fa-save"></i> Lưu Thay đổi
+            </button>
+            @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+}

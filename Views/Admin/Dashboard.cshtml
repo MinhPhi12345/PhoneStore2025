@@ -1,0 +1,252 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Dashboard";
+}
+
+<style>
+    /* ===== STATS CARDS ONLY ===== */
+    .stats-container {
+        padding: 20px 0;
+    }
+
+    .stats-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        flex: 1;
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Top border color */
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--card-color);
+    }
+
+    .stat-card.green { --card-color: #10b981; }
+    .stat-card.blue { --card-color: #3b82f6; }
+    .stat-card.yellow { --card-color: #f59e0b; }
+    .stat-card.red { --card-color: #ef4444; }
+
+    .stat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+
+    .stat-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+        background: var(--card-color);
+    }
+
+    .stat-value {
+        font-size: 32px;
+        font-weight: bold;
+        color: #1f2937;
+        margin-bottom: 8px;
+    }
+
+    .stat-footer {
+        font-size: 13px;
+        color: #9ca3af;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Animation */
+    .stat-card {
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+</style>
+
+<div class="stats-container">
+    <h3>Dashboard</h3>
+
+    <!-- STATS CARDS -->
+    <div class="stats-row">
+        <!-- Today Revenue -->
+        <div class="stat-card green">
+            <div class="stat-header">
+                <div class="stat-title">Doanh thu hôm nay</div>
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+            </div>
+            <div class="stat-value">@ViewBag.TodayRevenue đ</div>
+            <div class="stat-footer">
+                <i class="fas fa-chart-line"></i>
+                <span>So với hôm qua</span>
+            </div>
+        </div>
+
+        <!-- Total Revenue -->
+        <div class="stat-card blue">
+            <div class="stat-header">
+                <div class="stat-title">Tổng doanh thu</div>
+                <div class="stat-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+            <div class="stat-value">@ViewBag.TotalRevenue đ</div>
+            <div class="stat-footer">
+                <i class="fas fa-coins"></i>
+                <span>Tất cả thời gian</span>
+            </div>
+        </div>
+
+        <!-- Total Orders -->
+        <div class="stat-card yellow">
+            <div class="stat-header">
+                <div class="stat-title">Đơn hàng</div>
+                <div class="stat-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+            </div>
+            <div class="stat-value">@ViewBag.TotalOrders</div>
+            <div class="stat-footer">
+                <i class="fas fa-box"></i>
+                <span>Tổng số đơn</span>
+            </div>
+        </div>
+
+        <!-- Total Users -->
+        <div class="stat-card red">
+            <div class="stat-header">
+                <div class="stat-title">Người dùng</div>
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            <div class="stat-value">@ViewBag.TotalUsers</div>
+            <div class="stat-footer">
+                <i class="fas fa-user-plus"></i>
+                <span>Tổng thành viên</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<!-- ===== PHẦN BIỂU ĐỒ - KHÔNG THAY ĐỔI ===== -->
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header fw-bold">📊 Doanh thu 7 ngày gần nhất</div>
+            <div class="card-body">
+                <canvas id="revenueChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header fw-bold">📈 Trạng thái đơn hàng</div>
+            <div class="card-body">
+                <canvas id="orderStatusChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header fw-bold">📅 Doanh thu theo tháng (12 tháng)</div>
+                <div class="card-body">
+                    <canvas id="revenueMonthChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    /* ================================
+       BIỂU ĐỒ DOANH THU 7 NGÀY
+       ================================*/
+    fetch('/Admin/RevenueLast7Days')
+        .then(res => res.json())
+        .then(data => {
+            new Chart(document.getElementById("revenueChart"), {
+                type: 'line',
+                data: {
+                    labels: data.map(x => x.Date),
+                    datasets: [{
+                        label: "Doanh thu (đ)",
+                        data: data.map(x => x.Total),
+                        borderWidth: 3,
+                        borderColor: "#007bff",
+                        fill: true,
+                        backgroundColor: "rgba(0,123,255,0.2)"
+                    }]
+                }
+            });
+        });
+
+    /* ================================
+       BIỂU ĐỒ TRẠNG THÁI ĐƠN HÀNG
+       ================================*/
+    fetch('/Admin/OrderStatusChart')
+        .then(res => res.json())
+        .then(data => {
+            new Chart(document.getElementById("orderStatusChart"), {
+                type: "doughnut",
+                data: {
+                    labels: ["Pending", "Confirmed", "Shipping", "Completed", "Cancelled"],
+                    datasets: [{
+                        data: [
+                            data.Pending,
+                            data.Confirmed,
+                            data.Shipping,
+                            data.Completed,
+                            data.Cancelled
+                        ],
+                        backgroundColor: ["#ffc107", "#0dcaf0", "#0d6efd", "#198754","#ef4444" ]
+                    }]
+                }
+            });
+        });
+</script>

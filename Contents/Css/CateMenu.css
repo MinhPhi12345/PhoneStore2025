@@ -1,0 +1,112 @@
+﻿body {
+}
+
+/* Chữ to hơn + icon to hơn */
+.category-menu a {
+    color: #d60000 !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: 1.45rem; /* tăng size chữ */
+    display: flex;
+    align-items: center;
+    padding: 12px 0; /* tăng khoảng cách cho dễ nhìn */
+}
+
+    /* Icon lớn hơn */
+    .category-menu a i {
+        color: #d60000 !important;
+        font-size: 1.45rem; /* tăng size icon */
+        width: 28px;
+    }
+
+    /* Hover */
+    .category-menu a:hover {
+        color: #a40000 !important;
+        padding-left: 6px;
+        transition: 0.2s;
+    }
+
+.featured-title {
+    text-align: center;
+    font-size: 2.2rem; /* chữ rất to */
+    font-weight: 700; /* đậm hơn */
+    color: #d60000 !important; /* đỏ nổi bật */
+    margin: 40px 0 25px 0; /* tạo khoảng cách đẹp */
+}
+
+/* Badge giảm giá */
+.discount-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(214,0,0,0.4);
+}
+
+/* Card sản phẩm */
+.product-card {
+    background: linear-gradient(135deg, #fafafa, #e9e9e9);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: all 0.4s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0;
+}
+
+    .product-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+        height: 220px;
+        object-fit: contain;
+        background: #f8f9fa;
+        padding: 20px;
+        transition: transform 0.4s;
+    }
+
+    .product-card:hover img {
+        transform: scale(1.08);
+    }
+
+.price-new {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.price-old {
+    color: #888;
+    text-decoration: line-through;
+    font-size: 0.95rem;
+}
+
+.btn-buy {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    transition: all 0.3s;
+}
+
+    .btn-buy:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(214,0,0,0.3);
+    }
+
+:root {
+    --primary: #d60000;
+    --primary-dark: #b00000;
+}

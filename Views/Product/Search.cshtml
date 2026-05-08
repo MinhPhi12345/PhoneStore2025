@@ -1,0 +1,119 @@
+﻿@model IEnumerable<PhoneStore2025.Models.Product>
+
+@{
+    ViewBag.Title = "Tìm kiếm: " + ViewBag.Keyword;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+    <div class="container mx-auto px-4 py-6">
+
+        <!-- Breadcrumb -->
+        <nav class="text-sm mb-4">
+            <a href="@Url.Action("About", "Home")" class="text-gray-600 hover:text-red-600">Trang chủ</a> ›
+            <span class="text-gray-900 font-bold">Kết quả tìm kiếm</span>
+        </nav>
+
+        <!-- Thông tin tìm kiếm -->
+        <section class="mb-6 bg-white p-6 rounded-xl shadow">
+            <h1 class="text-2xl font-bold mb-2">
+                Tìm kiếm: "<span class="text-red-600">@ViewBag.Keyword</span>"
+            </h1>
+            <p class="text-gray-600">
+                Tìm thấy <strong>@ViewBag.TotalProducts</strong> sản phẩm
+            </p>
+        </section>
+
+        @if (Model != null && Model.Any())
+        {
+            <!-- Danh sách sản phẩm -->
+            <section id="product-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                @{
+                    int index = 0;
+                    var initialPageSize = ViewBag.InitialPageSize ?? 10;
+                }
+                @foreach (var product in Model)
+                {
+                    index++;
+                    var hiddenClass = index > initialPageSize ? "product-hidden" : "";
+
+                    <div class="product-item @hiddenClass" data-index="@index">
+                        @Html.Partial("_ProductList", new List<PhoneStore2025.Models.Product> { product })
+                    </div>
+                }
+            </section>
+
+            <!-- Nút Load More -->
+            if (ViewBag.TotalProducts > initialPageSize)
+            {
+                <div class="text-center mt-10 mb-8">
+                    <button id="loadMoreBtn"
+                            class="bg-white text-red-600 font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:bg-red-50 transition">
+                        Hiện thêm sản phẩm
+                        <span id="remainingCount">(@(ViewBag.TotalProducts - initialPageSize))</span>
+                    </button>
+                </div>
+            }
+        }
+        else
+        {
+            <!-- Không tìm thấy kết quả -->
+            <div class="bg-white p-12 rounded-xl shadow text-center">
+                <svg class="w-24 h-24 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <h2 class="text-2xl font-bold text-gray-700 mb-2">Không tìm thấy sản phẩm</h2>
+                <p class="text-gray-500 mb-6">Vui lòng thử từ khóa khác hoặc xem các danh mục sản phẩm</p>
+                <a href="@Url.Action("AllProduct", "Product")" class="bg-red-600 text-white px-6 py-3 rounded-full hover:bg-red-700 transition inline-block">
+                    Xem tất cả sản phẩm
+                </a>
+            </div>
+        }
+
+    </div>
+
+    <style>
+        .product-hidden {
+            display: none;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const remainingCountSpan = document.getElementById('remainingCount');
+            let currentlyShowing = @(ViewBag.InitialPageSize ?? 10);
+            const pageSize = 10;
+            const totalProducts = @(ViewBag.TotalProducts ?? 0);
+
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function() {
+                    const hiddenProducts = document.querySelectorAll('.product-item.product-hidden');
+
+                    for (let i = 0; i < Math.min(pageSize, hiddenProducts.length); i++) {
+                        hiddenProducts[i].classList.remove('product-hidden');
+                        currentlyShowing++;
+                    }
+
+                    const remaining = totalProducts - currentlyShowing;
+
+                    if (remaining > 0) {
+                        remainingCountSpan.textContent = `(${remaining})`;
+                    } else {
+                        loadMoreBtn.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

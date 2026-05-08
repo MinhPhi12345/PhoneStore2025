@@ -1,0 +1,191 @@
+﻿@{
+    ViewBag.Title = "Thanh toán QR - PhoneStore";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- ==================== NỘI DUNG CHÍNH - TRANG THANH TOÁN QR ==================== -->
+<div class="container py-5 my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+
+            <!-- CARD THANH TOÁN QR SIÊU ĐẸP -->
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <!-- HEADER XANH LÁ QR -->
+                <div class="bg-gradient-success text-white text-center py-4">
+                    <i class="fas fa-qrcode fa-3x mb-3"></i>
+                    <h2 class="mb-0 fw-bold">Thanh toán bằng QR Code</h2>
+                    <p class="mb-0 opacity-90">Quét mã • Thanh toán • Hoàn tất</p>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body p-5">
+                    <!-- Biểu tượng bảo mật -->
+                    <div class="text-center mb-4">
+                        <i class="fas fa-shield-check fa-3x text-success mb-3"></i>
+                        <h4 class="text-success fw-bold">Thanh toán an toàn & nhanh chóng</h4>
+                        <p class="text-muted">Sử dụng ứng dụng ngân hàng để quét mã QR</p>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- THÔNG TIN ĐƠN HÀNG -->
+                    <div class="bg-light rounded-4 p-4 mb-4 border">
+                        <div class="row text-center text-md-start">
+                            <div class="col-md-6 mb-3">
+                                <small class="text-muted d-block">Mã đơn hàng</small>
+                                <h4 class="fw-bold text-success">#@string.Format("{0:0000}", ViewBag.OrderId)</h4>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <small class="text-muted d-block">Số tiền thanh toán</small>
+                                <h3 class="fw-bold text-success mb-0">
+                                    @string.Format("{0:N0}", ViewBag.TotalAmount) ₫
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MÃ QR -->
+                    <div class="text-center mb-4">
+                        <div class="qr-container bg-white p-4 rounded-4 shadow-sm d-inline-block">
+                            <img src="~/Contents/images/fixed_qr.jpg"
+                                 class="img-fluid rounded-3"
+                                 alt="QR Code"
+                                 style="max-width: 300px; width: 100%;" />
+                        </div>
+                        <p class="text-muted mt-3 mb-0">
+                            <i class="fas fa-mobile-alt me-2"></i>
+                            Mở ứng dụng ngân hàng và quét mã QR
+                        </p>
+                    </div>
+
+                    <!-- HƯỚNG DẪN -->
+                    <div class="alert alert-info border-0 mb-4">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-info-circle me-2"></i>Hướng dẫn thanh toán:
+                        </h6>
+                        <ol class="mb-0 ps-3">
+                            <li>Mở ứng dụng Mobile Banking trên điện thoại</li>
+                            <li>Chọn chức năng "Quét mã QR"</li>
+                            <li>Quét mã QR bên trên</li>
+                            <li>Kiểm tra thông tin và xác nhận thanh toán</li>
+                            <li>Sau khi chuyển khoản thành công, bấm nút bên dưới</li>
+                        </ol>
+                    </div>
+
+                    <!-- FORM XÁC NHẬN -->
+                    <form method="post" action="@Url.Action("ConfirmQRPayment", "Cart")" id="qrPaymentForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="orderId" value="@ViewBag.OrderId" />
+
+                        <div class="d-grid gap-3">
+                            <!-- NÚT XÁC NHẬN ĐÃ THANH TOÁN -->
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill fw-bold py-3 shadow-sm hover-lift" id="btnConfirm">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <span id="btnText">ĐÃ THANH TOÁN, XÁC NHẬN</span>
+                                <span class="spinner-border spinner-border-sm ms-2 d-none" id="loadingSpinner"></span>
+                            </button>
+
+                            <!-- NÚT QUAY VỀ -->
+                            <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-secondary btn-lg rounded-pill fw-bold py-3">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Quay về giỏ hàng
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- LƯU Ý -->
+                    <div class="alert alert-warning border-0 mt-4 text-center">
+                        <small>
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Lưu ý:</strong> Chỉ bấm "Xác nhận" sau khi đã chuyển khoản thành công
+                        </small>
+                    </div>
+
+                    <!-- CHỮ KÝ BẢO MẬT -->
+                    <div class="text-center mt-4 pt-4 border-top">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt text-success me-1"></i>
+                            Giao dịch được bảo mật bởi công nghệ mã hóa SSL 256-bit
+                        </small>
+                    </div>
+                </div>
+
+                <!-- FOOTER TRONG CARD -->
+                <div class="bg-dark text-white text-center py-3">
+                    <small>© @DateTime.Now.Year PhoneStore - Đồ án tốt nghiệp HUFLIT</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- CSS RIÊNG CHO TRANG NÀY -->
+<style>
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #28a745, #20c997) !important;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-4px) !important;
+        box-shadow: 0 15px 30px rgba(40, 167, 69, 0.3) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .card {
+        box-shadow: 0 20px 50px rgba(40, 167, 69, 0.15) !important;
+    }
+
+    .qr-container {
+        border: 3px solid #28a745;
+        transition: transform 0.3s ease;
+    }
+
+        .qr-container:hover {
+            transform: scale(1.02);
+        }
+
+    .btn-outline-secondary:hover {
+        background-color: #6c757d;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    #btnConfirm:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+
+    .alert-info {
+        background-color: rgba(13, 202, 240, 0.1);
+        color: #0c5460;
+    }
+
+    .alert-warning {
+        background-color: rgba(255, 193, 7, 0.1);
+        color: #856404;
+    }
+
+    ol {
+        text-align: left;
+    }
+
+        ol li {
+            margin-bottom: 8px;
+        }
+</style>
+
+<!-- JavaScript cho loading effect -->
+<script>
+    document.getElementById('qrPaymentForm').addEventListener('submit', function(e) {
+        var btn = document.getElementById('btnConfirm');
+        var btnText = document.getElementById('btnText');
+        var spinner = document.getElementById('loadingSpinner');
+
+        // Disable button và hiển thị loading
+        btn.disabled = true;
+        btnText.textContent = 'Đang xác nhận...';
+        spinner.classList.remove('d-none');
+    });
+</script>

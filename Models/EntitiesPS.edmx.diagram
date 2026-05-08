@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c37ed66d47f04a38ac494de27e6c2c2b" Name="Diagram1">
+        <EntityTypeShape EntityType="PhoneStore2025Model.Brand" Width="1.5" PointX="0.75" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.CartItem" Width="1.5" PointX="5.25" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.Category" Width="1.875" PointX="0.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.OrderDetail" Width="1.5" PointX="8.25" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.Order" Width="1.5" PointX="6" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.PaymentMethod" Width="1.5" PointX="3.75" PointY="17.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.ProductImage" Width="1.5" PointX="5.25" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.ProductPromotion" Width="1.5" PointX="5.25" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.Product" Width="1.5" PointX="3" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.Promotion" Width="1.5" PointX="3" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.Review" Width="1.5" PointX="8.25" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.ShipAddress" Width="1.5" PointX="3.75" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.sysdiagram" Width="1.5" PointX="10.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.User" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__Products__BrandI__440B1D61" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__CartItems__ProID__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__CartItems__UserI__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__Category__IdCate__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__Products__CateID__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__OrderDeta__Order__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__OrderDeta__ProID__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__Orders__AddressI__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__Orders__PaymentI__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__Orders__Promotio__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__Orders__UserID__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__ProductIm__ProID__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__ProductPr__ProID__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__ProductPr__Promo__6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__Reviews__ProID__68487DD7" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__Reviews__UserID__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK__ShipAddre__UserI__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="PhoneStore2025Model.FK_Banners_Brand" />
+        <AssociationConnector Association="PhoneStore2025Model.FK_Banners_Category" />
+        <AssociationConnector Association="PhoneStore2025Model.FK_Banners_Promotion" />
+        <EntityTypeShape EntityType="PhoneStore2025Model.Banner" Width="1.5" PointX="5.25" PointY="24.875" />
+        <AssociationConnector Association="PhoneStore2025Model.FK_Banners_Product" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

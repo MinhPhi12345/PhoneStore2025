@@ -1,0 +1,162 @@
+﻿@model PhoneStore2025.Models.Banner
+@{
+    ViewBag.Title = "Sửa Banner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .banner-edit-img-wrap {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        margin-bottom: 36px;
+    }
+
+    .banner-edit-img-preview {
+        width: 150px;
+        height: 86px;
+        border-radius: 10px;
+        border: 2px solid #e5e7eb;
+        background: #fff;
+        object-fit: contain;
+        box-shadow: 0 4px 12px rgba(60, 90, 200, 0.09);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0;
+    }
+
+    .banner-edit-img-upload .form-label {
+        margin-bottom: 7px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .banner-edit-img-upload small {
+        color: #64748b;
+        font-size: 13px;
+        display: block;
+        margin-bottom: 7px;
+    }
+
+    .banner-field-label {
+        font-size: 15px;
+        font-weight: 600;
+        color: #2d3748;
+    }
+
+    .input-group-text {
+        background: #f1f5f9 !important;
+        border-radius: 7px 0 0 7px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 7px;
+        font-size: 15px;
+        padding-block: 12px;
+    }
+</style>
+
+<div class="container px-4 py-4">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10 col-md-11">
+            <div class="card" style="border-radius: 18px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); overflow: hidden; border: none;">
+                <div style="background: linear-gradient(135deg,#4268ea,#1fc8db); color: #fff; padding: 22px 28px; display: flex; align-items: center; gap: 16px;">
+                    <i class="fas fa-image" style="font-size: 32px;opacity: 0.9;"></i>
+                    <div>
+                        <div style="font-size:20px;font-weight:700;">Chỉnh sửa Banner</div>
+                        <div style="font-size:13px;opacity:0.86;">Cập nhật banner quảng cáo website của bạn</div>
+                    </div>
+                </div>
+                <div style="padding:36px 36px 28px 36px; background:#f8fafc">
+
+                    @using (Html.BeginForm("Edit", "Banner", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.Id)
+
+                        <!-- Tiêu đề -->
+                        <div class="mb-4">
+                            @Html.LabelFor(m => m.Title, "Tiêu đề", htmlAttributes: new { @class = "banner-field-label mb-1" })
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-heading"></i></span>
+                                @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Nhập tiêu đề banner..." })
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-error" })
+                        </div>
+
+                        <!-- Hình Ảnh và Upload (Cân đối 2 cột) -->
+                        <div class="banner-edit-img-wrap">
+                            <!-- Ảnh preview -->
+                            <div>
+                                <div class="banner-field-label mb-1">Xem trước ảnh hiện tại</div>
+                                @if (!string.IsNullOrEmpty(Model.Image_Desktop))
+                                {
+                                    <img src="@Url.Content(Model.Image_Desktop)" class="banner-edit-img-preview" alt="Banner Hiện Tại" />
+                                }
+                                else
+                                {
+                                    <div class="banner-edit-img-preview" style="color: #cbd5e1; font-size:35px;"><i class="fas fa-image"></i></div>
+                                }
+                            </div>
+                            <!-- File upload -->
+                            <div class="banner-edit-img-upload flex-fill">
+                                <label class="form-label">Tải ảnh mới <span style="font-weight:400;color:#64748b">(chọn để thay đổi)</span></label>
+                                <small>Kích thước đề xuất: 1200x400px. File JPG/PNG.</small>
+                                <input type="file" name="ImageDesktopFile" accept="image/*" class="form-control" />
+                            </div>
+                        </div>
+
+                        <!-- Đường dẫn khi click -->
+                        <div class="mb-4">
+                            @Html.LabelFor(m => m.Url, "Đường dẫn khi click", htmlAttributes: new { @class = "banner-field-label mb-1" })
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-link"></i></span>
+                                @Html.TextBoxFor(m => m.Url, new { @class = "form-control", placeholder = "Ví dụ: /san-pham/laptop" })
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Url, "", new { @class = "text-error" })
+                        </div>
+
+                        <!-- Vị trí + Thứ tự -->
+                        <div class="row g-3 mb-2 align-items-end">
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.Position, "Vị trí hiển thị", htmlAttributes: new { @class = "banner-field-label mb-1" })
+                                @Html.TextBoxFor(m => m.Position, new { @class = "form-control", placeholder = "main/home/sidebar..." })
+                            </div>
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.Sort_Order, "Thứ tự sắp xếp", htmlAttributes: new { @class = "banner-field-label mb-1" })
+                                @Html.TextBoxFor(m => m.Sort_Order, new { @class = "form-control", type = "number", min = "1", placeholder = "VD: 1" })
+                            </div>
+                        </div>
+
+                        <div style="border-bottom:1px solid #e5e7eb;margin:32px 0 24px;"></div>
+
+                        <!-- Trạng thái & Sản phẩm -->
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-6 d-flex align-items-center gap-3">
+                                @Html.LabelFor(m => m.Is_Active, "Trạng thái", htmlAttributes: new { @class = "banner-field-label mb-0" })
+                                <div class="form-check form-switch ms-2">
+                                    @Html.CheckBox("Is_Active", Model?.Is_Active ?? false, new { @class = "form-check-input", role = "switch", style = "width:2.3em;height:1.2em;" })
+                                    <label class="form-check-label" style="font-weight:500;margin-left:3px;">Kích hoạt</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                @Html.LabelFor(m => m.Product_Id, "Liên kết sản phẩm", htmlAttributes: new { @class = "banner-field-label mb-1" })
+                                @Html.DropDownList("Product_Id", null, "Không liên kết", new { @class = "form-select" })
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4 justify-content-end">
+                            <button type="submit" class="btn btn-primary btn-save px-4">
+                                <i class="fas fa-save me-2"></i> Lưu thay đổi
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-cancel px-4">
+                                <i class="fas fa-arrow-left me-2"></i> Quay lại
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

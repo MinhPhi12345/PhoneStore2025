@@ -1,0 +1,13 @@
+﻿@model PhoneStore2025.Models.Banner
+@{
+    ViewBag.Title = "Xóa Banner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h3 class="mb-4">Bạn chắc chắn xóa banner "@Model.Title"?</h3>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+}

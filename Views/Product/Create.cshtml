@@ -1,0 +1,88 @@
+﻿@model PhoneStore2025.Models.Product
+
+@{
+    ViewBag.Title = "Thêm sản phẩm";
+    // Đảm bảo tên Layout chính xác
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4 text-danger fw-bold"><i class="fa fa-plus me-2"></i>Thêm Sản phẩm Mới</h2>
+
+<div class="card shadow">
+    @using (Html.BeginForm("Create", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card-body">
+            @* 1. Hiển thị tất cả lỗi validation nếu có *@
+            @Html.ValidationSummary(true, "Vui lòng kiểm tra lại các lỗi sau:", new { @class = "alert alert-danger" })
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Tên sản phẩm (*)</label>
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "Nhập tên sản phẩm" })
+                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Danh mục (*)</label>
+                    @* ViewBag.Categories phải được truyền từ Controller *@
+                    @Html.DropDownListFor(m => m.CateID, ViewBag.Categories as SelectList, "--- Chọn danh mục ---", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.CateID, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Thương hiệu (*)</label>
+                    @*ViewBag.Brands phải được truyền từ Controller*@
+                    @Html.DropDownListFor(model => model.BrandID, ViewBag.Brands as SelectList, "--- Chọn thương hiệu ---", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.BrandID, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Giá bán gốc (*)</label>
+                    @Html.TextBoxFor(m => m.Price, new { @class = "form-control", placeholder = "Giá (VNĐ)", type = "number", step = "0.01", min = "0" })
+                    @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Giá khuyến mãi</label>
+                    @* Thuộc tính Nullable<decimal> *@
+                    @Html.TextBoxFor(m => m.Discount_Price, new { @class = "form-control", placeholder = "Giá khuyến mãi (VNĐ)", type = "number", step = "0.01", min = "0" })
+                    @Html.ValidationMessageFor(m => m.Discount_Price, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Số lượng tồn kho</label>
+                    @* Thuộc tính Nullable<int> *@
+                    @Html.TextBoxFor(m => m.Quantity, new { @class = "form-control", placeholder = "Số lượng", type = "number", min = "0" })
+                    @Html.ValidationMessageFor(m => m.Quantity, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Ảnh chính (*)</label>
+                    @* 🎯 Sửa Tên: Thay MainImage bằng ThumbnailImage để khớp với Controller *@
+                    <input type="file" name="ThumbnailImage" class="form-control" accept="image/*" required />
+                    @Html.ValidationMessageFor(m => m.Thumbnail, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Ảnh chi tiết (Dùng cho bảng ProductImage)</label>
+                    @* 🎯 Sửa Tên: Thay SubImage bằng DetailImages để khớp với Controller *@
+                    <input type="file" name="DetailImages" class="form-control" accept="image/*" multiple />
+                    <small class="text-muted">Có thể chọn nhiều ảnh phụ sẽ được lưu vào ProductImage.</small>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Mô tả chi tiết</label>
+                @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 5, placeholder = "Nhập mô tả sản phẩm (có thể nhập HTML)" })
+                @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+            </div>
+
+        </div>
+        <div class="card-footer d-flex justify-content-end gap-2">
+            <button type="submit" class="btn btn-danger"><i class="fa fa-save me-2"></i>Lưu Sản phẩm</button>
+            <a href="@Url.Action("Index", "Product")" class="btn btn-outline-secondary">Hủy</a>
+        </div>
+    }
+</div>

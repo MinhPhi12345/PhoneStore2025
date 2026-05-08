@@ -1,0 +1,54 @@
+﻿@{
+    ViewBag.Title = "Đăng ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5" style="max-width:500px;">
+    <div class="card shadow">
+        <div class="card-body">
+            <h3 class="text-center text-danger mb-4">Đăng ký tài khoản</h3>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Họ và tên</label>
+                    <input type="text" name="fullName" class="form-control" required placeholder="Nhập họ tên" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" required placeholder="Nhập email" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu</label>
+                        <input type="password" name="password" class="form-control" required placeholder="Nhập mật khẩu" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Xác nhận mật khẩu</label>
+                        <input type="password" name="confirmPassword" class="form-control" required placeholder="Nhập lại mật khẩu" />
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100">Đăng ký ngay</button>
+
+                    <div class="text-center mt-3">
+                        <span>Đã có tài khoản?</span>
+                        <a href="@Url.Action("Login", "Account")" class="text-danger fw-bold">Đăng nhập</a>
+                    </div>
+
+                </div>
+            }
+        </div>
+    </div>
+</div>

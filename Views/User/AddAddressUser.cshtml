@@ -1,0 +1,440 @@
+﻿@model PhoneStore2025.Models.ShipAddress
+
+@{
+    ViewBag.Title = "Thêm địa chỉ giao hàng";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<!-- ==================== NỘI DUNG CHÍNH - THÊM ĐỊA CHỈ ==================== -->
+<div class="container py-5 my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="@Url.Action("Index", "Home")" class="text-danger">
+                            <i class="fas fa-home me-1"></i>Trang chủ
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="@Url.Action("Details", "User")" class="text-danger">Trang cá nhân</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="@Url.Action("Addresses", "User")" class="text-danger">Địa chỉ</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">Thêm địa chỉ</li>
+                </ol>
+            </nav>
+
+            <!-- Alert Messages -->
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- CARD FORM -->
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <!-- HEADER -->
+                <div class="card-header bg-gradient-danger text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-map-marker-alt fa-2x me-3"></i>
+                        <div>
+                            <h3 class="mb-0 fw-bold">Thêm địa chỉ giao hàng mới</h3>
+                            <small class="opacity-90">Vui lòng điền đầy đủ thông tin bên dưới</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body p-4 p-md-5">
+                    @using (Html.BeginForm("AddAddressUser", "User", FormMethod.Post, new { id = "addAddressForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                        <!-- Thông tin người nhận -->
+                        <div class="section-header mb-4">
+                            <h5 class="fw-bold text-danger">
+                                <i class="fas fa-user me-2"></i>Thông tin người nhận
+                            </h5>
+                            <hr class="mt-2">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">
+                                    Họ và tên <span class="text-danger">*</span>
+                                </label>
+                                @Html.TextBoxFor(m => m.FullName, new
+                                {
+                                    @class = "form-control form-control-lg",
+                                    placeholder = "Nguyễn Văn A",
+                                    required = "required"
+                                })
+                                @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger small mt-1" })
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">
+                                    Số điện thoại <span class="text-danger">*</span>
+                                </label>
+                                @Html.TextBoxFor(m => m.Phone, new
+                                {
+                                    @class = "form-control form-control-lg",
+                                    placeholder = "0912345678",
+                                    pattern = "[0-9]{10,11}",
+                                    title = "Số điện thoại phải có 10-11 chữ số",
+                                    required = "required"
+                                })
+                                @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger small mt-1" })
+                            </div>
+                        </div>
+
+                        <!-- Địa chỉ chi tiết -->
+                        <div class="section-header mb-4 mt-4">
+                            <h5 class="fw-bold text-danger">
+                                <i class="fas fa-map-marked-alt me-2"></i>Địa chỉ chi tiết
+                            </h5>
+                            <hr class="mt-2">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label fw-bold">
+                                    Tỉnh/Thành phố <span class="text-danger">*</span>
+                                </label>
+                                <select id="provinceSelect" class="form-select form-select-lg" required>
+                                    <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                                </select>
+                                @Html.HiddenFor(m => m.City, new { id = "cityHidden" })
+                                @Html.ValidationMessageFor(m => m.City, "", new { @class = "text-danger small mt-1" })
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label fw-bold">
+                                    Quận/Huyện <span class="text-danger">*</span>
+                                </label>
+                                <select id="districtSelect" class="form-select form-select-lg" disabled required>
+                                    <option value="">-- Chọn Quận/Huyện --</option>
+                                </select>
+                                @Html.HiddenFor(m => m.District, new { id = "districtHidden" })
+                                @Html.ValidationMessageFor(m => m.District, "", new { @class = "text-danger small mt-1" })
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label fw-bold">
+                                    Phường/Xã <span class="text-danger">*</span>
+                                </label>
+                                <select id="wardSelect" class="form-select form-select-lg" disabled required>
+                                    <option value="">-- Chọn Phường/Xã --</option>
+                                </select>
+                                @Html.HiddenFor(m => m.Ward, new { id = "wardHidden" })
+                                @Html.ValidationMessageFor(m => m.Ward, "", new { @class = "text-danger small mt-1" })
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                Địa chỉ cụ thể <span class="text-danger">*</span>
+                            </label>
+                            @Html.TextBoxFor(m => m.AddressLine, new
+                            {
+                                @class = "form-control form-control-lg",
+                                placeholder = "Số nhà, tên đường...",
+                                required = "required"
+                            })
+                            @Html.ValidationMessageFor(m => m.AddressLine, "", new { @class = "text-danger small mt-1" })
+                            <small class="text-muted">Ví dụ: 123 Đường Lê Lợi</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                Ghi chú <span class="text-muted">(Không bắt buộc)</span>
+                            </label>
+                            @Html.TextAreaFor(m => m.Note, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Ví dụ: Giao hàng giờ hành chính, gọi trước 15 phút...",
+                                rows = 3
+                            })
+                            <small class="text-muted">Ghi chú thêm để shipper dễ tìm</small>
+                        </div>
+
+                        <!-- Nút hành động -->
+                        <div class="d-grid gap-3 mt-5">
+                            <button type="submit" class="btn btn-danger btn-lg fw-bold rounded-pill py-3 shadow-sm hover-lift" id="btnSubmit">
+                                <i class="fas fa-save me-2"></i>
+                                <span id="btnText">Lưu địa chỉ</span>
+                                <span class="spinner-border spinner-border-sm ms-2 d-none" id="loadingSpinner"></span>
+                            </button>
+
+                            <a href="@Url.Action("Addresses", "User")" class="btn btn-outline-secondary btn-lg rounded-pill py-3">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Quay lại danh sách địa chỉ
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <!-- FOOTER -->
+                <div class="card-footer bg-light text-center py-3">
+                    <small class="text-muted">
+                        <i class="fas fa-shield-alt text-success me-1"></i>
+                        Thông tin của bạn được bảo mật tuyệt đối
+                    </small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- CSS RIÊNG -->
+<style>
+    .bg-gradient-danger {
+        background: linear-gradient(135deg, #dc3545, #b02a37) !important;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(220, 53, 69, 0.3) !important;
+        transition: all 0.3s ease;
+    }
+
+    .card {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-control-lg, .form-select-lg {
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        padding: 12px 16px;
+    }
+
+        .form-control-lg:focus, .form-select-lg:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+        }
+
+        .form-select-lg:disabled {
+            background-color: #f8f9fa;
+            cursor: not-allowed;
+        }
+
+    .section-header h5 {
+        margin-bottom: 0;
+    }
+
+    .breadcrumb {
+        background-color: transparent;
+        padding: 0;
+        margin: 0;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "›";
+        color: #6c757d;
+    }
+
+    #btnSubmit:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #6c757d;
+        color: white;
+    }
+</style>
+
+<!-- JavaScript -->
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            const API_URL = 'https://provinces.open-api.vn/api';
+
+            // Load Tỉnh/Thành phố
+            function loadProvinces() {
+                $.ajax({
+                    url: `${API_URL}/p/`,
+                    method: 'GET',
+                    success: function (data) {
+                        const provinceSelect = $('#provinceSelect');
+                        data.forEach(province => {
+                            provinceSelect.append(`<option value="${province.code}" data-name="${province.name}">${province.name}</option>`);
+                        });
+                    },
+                    error: function () {
+                        alert('Không thể tải danh sách tỉnh/thành phố. Vui lòng thử lại!');
+                    }
+                });
+            }
+
+            // Load Quận/Huyện theo Tỉnh
+            function loadDistricts(provinceCode) {
+                $.ajax({
+                    url: `${API_URL}/p/${provinceCode}?depth=2`,
+                    method: 'GET',
+                    success: function (data) {
+                        const districtSelect = $('#districtSelect');
+                        districtSelect.empty().append('<option value="">-- Chọn Quận/Huyện --</option>');
+
+                        data.districts.forEach(district => {
+                            districtSelect.append(`<option value="${district.code}" data-name="${district.name}">${district.name}</option>`);
+                        });
+
+                        districtSelect.prop('disabled', false);
+                        $('#wardSelect').empty().append('<option value="">-- Chọn Phường/Xã --</option>').prop('disabled', true);
+
+                        // ✅ Reset Ward hidden field
+                        $('#wardHidden').val('');
+                    },
+                    error: function () {
+                        alert('Không thể tải danh sách quận/huyện. Vui lòng thử lại!');
+                    }
+                });
+            }
+
+            // Load Phường/Xã theo Quận
+            function loadWards(districtCode) {
+                $.ajax({
+                    url: `${API_URL}/d/${districtCode}?depth=2`,
+                    method: 'GET',
+                    success: function (data) {
+                        const wardSelect = $('#wardSelect');
+                        wardSelect.empty().append('<option value="">-- Chọn Phường/Xã --</option>');
+
+                        data.wards.forEach(ward => {
+                            wardSelect.append(`<option value="${ward.code}" data-name="${ward.name}">${ward.name}</option>`);
+                        });
+
+                        wardSelect.prop('disabled', false);
+                    },
+                    error: function () {
+                        alert('Không thể tải danh sách phường/xã. Vui lòng thử lại!');
+                    }
+                });
+            }
+
+            // ✅ Event: Chọn Tỉnh/Thành phố - LƯU TÊN
+            $('#provinceSelect').on('change', function () {
+                const provinceCode = $(this).val();
+                const provinceName = $(this).find('option:selected').data('name');
+
+                // ✅ Lưu TÊN vào hidden field
+                $('#cityHidden').val(provinceName || '');
+
+                // Reset district và ward
+                $('#districtHidden').val('');
+                $('#wardHidden').val('');
+
+                if (provinceCode) {
+                    loadDistricts(provinceCode);
+                } else {
+                    $('#districtSelect').empty().append('<option value="">-- Chọn Quận/Huyện --</option>').prop('disabled', true);
+                    $('#wardSelect').empty().append('<option value="">-- Chọn Phường/Xã --</option>').prop('disabled', true);
+                }
+
+                console.log('City selected:', provinceName); // Debug
+            });
+
+            // ✅ Event: Chọn Quận/Huyện - LƯU TÊN
+            $('#districtSelect').on('change', function () {
+                const districtCode = $(this).val();
+                const districtName = $(this).find('option:selected').data('name');
+
+                // ✅ Lưu TÊN vào hidden field
+                $('#districtHidden').val(districtName || '');
+
+                // Reset ward
+                $('#wardHidden').val('');
+
+                if (districtCode) {
+                    loadWards(districtCode);
+                } else {
+                    $('#wardSelect').empty().append('<option value="">-- Chọn Phường/Xã --</option>').prop('disabled', true);
+                }
+
+                console.log('District selected:', districtName); // Debug
+            });
+
+            // ✅ Event: Chọn Phường/Xã - LƯU TÊN
+            $('#wardSelect').on('change', function () {
+                const wardName = $(this).find('option:selected').data('name');
+
+                // ✅ Lưu TÊN vào hidden field
+                $('#wardHidden').val(wardName || '');
+
+                console.log('Ward selected:', wardName); // Debug
+            });
+
+            // Auto format phone number
+            $('#Phone').on('input', function () {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+
+            // Loading effect khi submit
+            $('#addAddressForm').on('submit', function (e) {
+                // Validate địa chỉ trước khi submit
+                const city = $('#cityHidden').val();
+                const district = $('#districtHidden').val();
+                const ward = $('#wardHidden').val();
+
+                if (!city) {
+                    e.preventDefault();
+                    alert('Vui lòng chọn Tỉnh/Thành phố!');
+                    return false;
+                }
+
+                if (!district) {
+                    e.preventDefault();
+                    alert('Vui lòng chọn Quận/Huyện!');
+                    return false;
+                }
+
+                if (!ward) {
+                    e.preventDefault();
+                    alert('Vui lòng chọn Phường/Xã!');
+                    return false;
+                }
+
+                console.log('Form data:', {
+                    city: city,
+                    district: district,
+                    ward: ward
+                }); // Debug
+
+                if ($(this).valid()) {
+                    const btn = $('#btnSubmit');
+                    const btnText = $('#btnText');
+                    const spinner = $('#loadingSpinner');
+
+                    btn.prop('disabled', true);
+                    btnText.text('Đang lưu...');
+                    spinner.removeClass('d-none');
+                }
+            });
+
+            // Load provinces khi trang load
+            loadProvinces();
+        });
+    </script>
+}

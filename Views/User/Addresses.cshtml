@@ -1,0 +1,397 @@
+﻿@model List<PhoneStore2025.Models.ShipAddress>
+@{
+    ViewBag.Title = "Địa chỉ giao hàng";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<style>
+    /* ===== ADDRESSES PAGE STYLING ===== */
+    .addresses-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Header */
+    .page-header {
+        margin-bottom: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .page-header-left h1 {
+        font-size: 32px;
+        font-weight: bold;
+        color: #111827;
+        margin: 0 0 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .page-header-left p {
+        color: #6b7280;
+        font-size: 16px;
+        margin: 0;
+    }
+
+    .btn-add-address {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+        .btn-add-address:hover {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+            color: white;
+        }
+
+    /* Alert Messages */
+    .alert {
+        padding: 16px 20px;
+        border-radius: 10px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+        animation: slideDown 0.3s ease;
+    }
+
+    @@keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .alert-success {
+        background: #d1fae5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+    }
+
+    .alert-error {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+    }
+
+    /* Address Grid */
+    .addresses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+        gap: 24px;
+    }
+
+    /* Address Card */
+    .address-card {
+        background: white;
+        padding: 28px;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e5e7eb;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+        .address-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+    /* Card Header */
+    .address-header {
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #f3f4f6;
+    }
+
+    .receiver-name {
+        font-weight: 700;
+        font-size: 20px;
+        color: #111827;
+        margin: 0 0 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .receiver-name i {
+            color: #dc2626;
+        }
+
+    .receiver-phone {
+        color: #6b7280;
+        margin: 0;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .receiver-phone i {
+            color: #dc2626;
+        }
+
+    /* Card Body */
+    .address-body {
+        margin-bottom: 20px;
+    }
+
+    .address-text {
+        color: #4b5563;
+        margin: 0;
+        line-height: 1.7;
+        font-size: 15px;
+        display: flex;
+        align-items: start;
+        gap: 10px;
+    }
+
+        .address-text i {
+            color: #dc2626;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+    /* Card Actions */
+    .address-actions {
+        display: flex;
+        gap: 10px;
+        padding-top: 16px;
+        border-top: 2px solid #f3f4f6;
+    }
+
+    .btn-delete-form {
+        flex: 1;
+        margin: 0;
+    }
+
+    .btn-delete {
+        width: 100%;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+        .btn-delete:hover {
+            background: #fecaca;
+            color: #7f1d1d;
+        }
+
+    /* Empty State */
+    .empty-state {
+        background: white;
+        padding: 80px 40px;
+        text-align: center;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+        .empty-state i {
+            font-size: 80px;
+            color: #d1d5db;
+            margin-bottom: 24px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            color: #6b7280;
+            margin: 0 0 16px 0;
+        }
+
+        .empty-state p {
+            color: #9ca3af;
+            margin-bottom: 24px;
+        }
+
+    /* Info Box */
+    .info-box {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: start;
+        gap: 12px;
+    }
+
+        .info-box i {
+            color: #3b82f6;
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+    .info-box-content {
+        flex: 1;
+    }
+
+    .info-box-title {
+        font-weight: 600;
+        color: #1e40af;
+        margin-bottom: 4px;
+    }
+
+    .info-box-text {
+        font-size: 13px;
+        color: #1e40af;
+        margin: 0;
+    }
+</style>
+
+<div class="addresses-container">
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="page-header-left">
+            <h1>
+                <i class="fas fa-map-marked-alt"></i>
+                Địa chỉ giao hàng
+            </h1>
+            <p>Quản lý địa chỉ giao hàng của bạn</p>
+        </div>
+        <a href="@Url.Action("AddAddressUser", "User")" class="btn-add-address">
+            <i class="fas fa-plus"></i>
+            Thêm địa chỉ mới
+        </a>
+    </div>
+
+    <!-- ALERT MESSAGES -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+    <!-- INFO BOX -->
+    <div class="info-box">
+        <i class="fas fa-info-circle"></i>
+        <div class="info-box-content">
+            <div class="info-box-title">Lưu ý về địa chỉ</div>
+            <p class="info-box-text">
+                <strong>Địa chỉ cá nhân</strong> (trong hồ sơ) dùng để hiển thị thông tin tổng quát.
+                <strong>Địa chỉ giao hàng</strong> (trang này) là nơi bạn muốn nhận hàng khi đặt mua.
+                Bạn có thể lưu nhiều địa chỉ giao hàng khác nhau.
+            </p>
+        </div>
+    </div>
+
+    <!-- ADDRESSES LIST -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="addresses-grid">
+            @foreach (var addr in Model)
+            {
+                <div class="address-card">
+                    <!-- Card Header -->
+                    <div class="address-header">
+                        <h3 class="receiver-name">
+                            <i class="fas fa-user"></i>
+                            @addr.FullName
+                        </h3>
+                        <p class="receiver-phone">
+                            <i class="fas fa-phone"></i>
+                            @addr.Phone
+                        </p>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="address-body">
+                        <p class="address-text">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>
+                                @addr.AddressLine, @addr.Ward, @addr.District, @addr.City
+                            </span>
+                        </p>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="address-actions">
+                        <!-- Delete Form -->
+                        @using (Html.BeginForm("DeleteAddress", "User", FormMethod.Post, new { @class = "btn-delete-form", onsubmit = "return confirm('Bạn có chắc muốn xóa địa chỉ này?\\n\\nHành động này không thể hoàn tác.');" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@addr.AddressID" />
+                            <button type="submit" class="btn-delete">
+                                <i class="fas fa-trash"></i>
+                                Xóa địa chỉ
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- EMPTY STATE -->
+        <div class="empty-state">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>Chưa có địa chỉ giao hàng nào</h3>
+            <p>Thêm địa chỉ giao hàng để việc đặt hàng được nhanh chóng và tiện lợi hơn</p>
+            <a href="@Url.Action("AddAddressUser", "User")" class="btn-add-address">
+                <i class="fas fa-plus"></i>
+                Thêm địa chỉ mới
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script>
+        // Animation khi load trang
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.address-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+}

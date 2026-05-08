@@ -1,0 +1,54 @@
+﻿@model IEnumerable<PhoneStore2025.Models.Order>
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <h2 class="text-danger mb-4">
+        <i class="fa fa-shopping-cart"></i> QUẢN LÝ ĐƠN HÀNG
+        <span class="badge bg-warning">@Model.Count(o => o.Status == "Pending") Chờ xác nhận</span>
+    </h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <table class="table table-hover table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderByDescending(o => o.Created_At))
+                    {
+                        <tr>
+                            <td><strong>#@item.Id.ToString("0000")</strong></td>
+                            <td>@item.User.FullName<br /><small>@item.User.Email</small></td>
+                            <td>@item.Created_At.Value.ToString("dd/MM HH:mm")</td>
+                            <td class="text-danger fw-bold">@String.Format("{0:N0}", item.Total_Amount) ₫</td>
+                            <td>
+                                <span class="badge @(item.Status == "Pending" ? "bg-warning" :
+                                                    item.Status == "Confirmed" ? "bg-info" :
+                                                    item.Status == "Shipping" ? "bg-primary" :
+                                                    item.Status == "Completed" ? "bg-success" : "bg-secondary")">
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td>
+                                <a href="@Url.Action("Details", "Order", new { id = item.Id })"
+                                   class="btn btn-info btn-sm" target="_blank">
+                                    <i class="fa fa-eye"></i> Xem
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

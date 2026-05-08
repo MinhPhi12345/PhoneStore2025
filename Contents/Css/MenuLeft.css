@@ -1,0 +1,50 @@
+﻿.category-list {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+
+    .category-list.show {
+        max-height: 500px; /* đủ cao để chứa toàn bộ danh mục */
+        opacity: 1;
+    }
+
+.category-toggle i.fa-chevron-down {
+    transition: transform 0.3s ease;
+}
+
+.category-toggle.active i.fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+/* Giữ lại hiệu ứng hover đẹp như trước */
+.category-list li {
+    margin-bottom: 8px;
+}
+
+.category-list a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .category-list a:hover {
+        background-color: #e63946;
+        color: #fff;
+        text-decoration: none;
+        transform: translateX(4px);
+    }
+
+.category-list i {
+    width: 20px;
+    color: #e63946;
+}
+
+.category-list a:hover i {
+    color: #fff;
+}

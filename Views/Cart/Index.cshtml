@@ -1,0 +1,118 @@
+﻿@model List<PhoneStore2025.Models.CartItem>
+@{
+    ViewBag.Title = "Giỏ Hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="~/Scripts/UpdateSL.js"></script>
+
+<div class="container mt-4">
+    <h4 class="text-danger fw-bold mb-4">Giỏ hàng của bạn</h4>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-primary text-center">
+            <p class="mb-3">Giỏ hàng trống rồi </p>
+            <a href="@Url.Action("About", "Home")" class="btn btn-outline-secondary">Mua sắm ngay thôi nào!</a>
+        </div>
+    }
+    else
+    {
+        <div class="text-start mb-3">
+            <a href="@Url.Action("About", "Home")" class="btn btn-outline-secondary">
+                Tiếp tục mua sắm
+            </a>
+        </div>
+
+        <table class="table table-bordered align-middle text-center table-hover">
+            <thead class="table-danger">
+                <tr>
+                    <th>Ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    decimal currentPrice = item.Product.Price;
+
+                    if (item.Product.Discount_Price.HasValue && item.Product.Discount_Price.Value > 0)
+                    {
+                        currentPrice = item.Product.Discount_Price.Value;
+                    }
+
+                    var lineTotal = currentPrice * item.Quantity;
+
+
+                    <tr data-cart-id="@item.Id">
+                        <td>
+                            <img src="@item.Product.Thumbnail" class="img-fluid rounded" style="max-height:80px;" />
+                        </td>
+                        <td class="text-start fw-medium">@item.Product.Name</td>
+
+                        <td>
+                            @if (item.Product.Discount_Price.HasValue && item.Product.Discount_Price.Value > 0)
+                            {
+
+                                <span class="text-danger fw-bold me-2">@String.Format("{0:N0}", currentPrice) ₫</span>
+
+                                <del class="text-muted">@String.Format("{0:N0}", item.Product.Price) ₫</del>
+                            }
+                            else
+                            {
+
+                                @String.Format("{0:N0}", currentPrice) @:₫
+                            }
+                        </td>
+
+                        <td>
+                            <div class="input-group input-group-sm" style="width: 120px; margin: 0 auto;">
+                                <button class="btn btn-outline-secondary btn-minus" type="button">–</button>
+                                <input type="number" class="form-control text-center qty-input"
+                                       value="@item.Quantity" min="1" data-id="@item.Id" />
+                                <button class="btn btn-outline-secondary btn-plus" type="button">+</button>
+                            </div>
+                        </td>
+
+                        <td class="subtotal fw-bold text-danger">
+                            @String.Format("{0:N0}", lineTotal) ₫
+                        </td>
+
+                        <td>
+                            <a href="@Url.Action("Remove", "Cart", new { id = item.Id })"
+                               class="btn btn-outline-danger btn-sm"
+                               title="Xóa"
+                               onclick="return confirm('Xóa sản phẩm này?');">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                            <a href="@Url.Action("Details", "Product", new { id = item.ProID })"
+                               class="btn btn-outline-info btn-sm"
+                               title="Xem chi tiết">
+                                <i class="fa fa-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot class="table-danger">
+                <tr>
+                    <td colspan="4" class="text-end fw-bold fs-5">TỔNG CỘNG:</td>
+                    <td colspan="2" class="text-danger fw-bold fs-4" id="grandTotal">
+                        @String.Format("{0:N0}", Model.Sum(x => (x.Product.Discount_Price ?? x.Product.Price) * (x.Quantity ?? 0))) ₫
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="text-end mt-4">
+            <a href="@Url.Action("Checkout", "Cart")" class="btn btn-danger btn-lg px-5">
+                Thanh toán ngay
+            </a>
+        </div>
+    }
+</div>
+

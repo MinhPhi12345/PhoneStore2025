@@ -1,0 +1,52 @@
+﻿@model PhoneStore2025.Models.Product
+
+@{
+    ViewBag.Title = "Xác nhận Xóa Sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; // Áp dụng Layout mới
+}
+
+<div class="alert alert-danger mb-4" role="alert">
+    <h4 class="alert-heading"><i class="fa fa-exclamation-triangle"></i> CẢNH BÁO!</h4>
+    <p>Bạn **CHẮC CHẮN** muốn xóa sản phẩm **@Html.DisplayFor(model => model.Name)** này?</p>
+    <hr>
+    <p class="mb-0">Hành động này không thể hoàn tác.</p>
+</div>
+
+<div class="card shadow-sm border-danger">
+    <div class="card-header bg-danger text-white">
+        Thông tin Sản phẩm sẽ bị XÓA
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Tên sản phẩm</dt>
+            <dd class="col-sm-9 text-danger fw-bold">@Html.DisplayFor(model => model.Name)</dd>
+
+            <dt class="col-sm-3">Giá bán gốc</dt>
+            <dd class="col-sm-9">@string.Format("{0:N0} VNĐ", Model.Price)</dd>
+
+            <dt class="col-sm-3">Ảnh đại diện</dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrEmpty(Model.Thumbnail))
+                {
+                    <img src="@Url.Content(Model.Thumbnail)" alt="@Model.Name" class="img-thumbnail" style="height: 80px; object-fit: cover;" />
+                }
+                else
+                {
+                    <span>Không có ảnh</span>
+                }
+            </dd>
+        </dl>
+    </div>
+    <div class="card-footer d-flex justify-content-end gap-2">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.Id)
+
+            <button type="submit" class="btn btn-danger">
+                <i class="fa fa-trash"></i> XÁC NHẬN XÓA
+            </button>
+            @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn btn-secondary" })
+        }
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿@model PhoneStore2025.Models.User
+@{
+    ViewBag.Title = "Thêm người dùng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <h3 class="fw-bold mb-3 text-success">
+        <i class="fa fa-user-plus me-2"></i> Thêm người dùng mới
+    </h3>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card p-4 shadow-sm" style="max-width: 600px;">
+            <div class="mb-3">
+                @Html.LabelFor(m => m.FullName, "Tài khoản")
+                @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.FullName)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Email)
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Email)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.RoleUser)
+                @Html.TextBoxFor(m => m.RoleUser, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.RoleUser)
+            </div>
+
+            <button class="btn btn-success"><i class="fa fa-save me-1"></i> Lưu</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary ms-2">Hủy</a>
+        </div>
+    }
+</div>
